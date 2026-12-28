@@ -1,8 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { easeInOut, motion, TargetAndTransition } from "framer-motion";
-import { useState } from "react";
+import { motion } from "framer-motion";
 
 interface SocialLogoProps {
   href: string;
@@ -21,10 +20,6 @@ export default function SocialLogo({
   className = "",
   isUnclipped,
 }: SocialLogoProps) {
-  // Resolve the URL for use as a CSS mask
-
-  const maskUrl = typeof src === "string" ? src : src.src;
-
   return (
     <a
       href={href}

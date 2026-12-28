@@ -11,7 +11,7 @@ export default function SectionImageBody({ images }: SectionImageBodyProps) {
   return (
     // <div className="flex flex-row gap-4 justify-center flex-wrap">
     
-      <div className={`flex flex-row gap-4  justify-center  text-center ${images.length === 1 ? "items-center" : "items"}`}>
+      <div className={`flex flex-row gap-4 justify-center text-center ${images.length === 1 ? "items-center" : "items-start"}`}>
         {images.map((img, i) => (
           <TapedImage
             key={i}

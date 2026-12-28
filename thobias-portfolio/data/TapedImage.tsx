@@ -21,7 +21,7 @@ export default function TapedImage({
   const { open } = useLightbox();
   return (
     <div
-      className={`relative ${className} hover:cursor-zoom-out`}
+      className={`relative ${className} hover:cursor-zoom-in`}
       style={{ aspectRatio: ratio }}
       onClick={() => open({ src, alt })}
     >

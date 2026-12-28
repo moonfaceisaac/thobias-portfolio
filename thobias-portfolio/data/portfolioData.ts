@@ -39,9 +39,6 @@ import home from "../assets/screenshots/projects/Smoking Activity Detector/home.
 import smoking from "../assets/screenshots/projects/Smoking Activity Detector/smoking.png";
 import notSmoking from "../assets/screenshots/projects/Smoking Activity Detector/notsmoking.png";
 
-// TimeZone Converter
-import xxx5 from "../assets/screenshots/projects/LearnTic/DasborGuru.png";
-
 //Facility Tracker
 import dashboardft from "../assets/screenshots/projects/Facility Tracker/dashboard-ft.png"
 import equipmentft from "../assets/screenshots/projects/Facility Tracker/equipment-ft.png"

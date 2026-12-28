@@ -26,7 +26,7 @@ import instagramSVG from "../../assets/svg/instagram-final.svg";
 // Design-space dimensions. Everything inside is authored at this size.
 const DESIGN_W = 500;
 const DESIGN_H_COLLAPSED = 400;
-const DESIGN_H_UNCLIPPED = 1200;
+const DESIGN_H_UNCLIPPED = 1130;
 
 interface AboutMeSectionProps {
   isUnclipped: boolean;
@@ -52,18 +52,12 @@ export default function AboutMeSection({
     return () => obs.disconnect();
   }, []);
 
-  // const upTheText = () => {
-  //   if
-
-  //   }
-  // }
-
   const designH = isUnclipped ? DESIGN_H_UNCLIPPED : DESIGN_H_COLLAPSED;
 
   return (
     <div
       ref={wrapperRef}
-      className={`relative w-full max-w-[500px] mx-auto ${isUnclipped ? "-mt-[30%]" : ""}`}
+      className="relative w-full max-w-[500px] mx-auto transition-[height] duration-300"
       style={{ height: designH * scale }}
     >
       {/* Design-space canvas — fixed size, scaled as a unit */}
@@ -83,7 +77,7 @@ export default function AboutMeSection({
             initial={false}
             animate={
               isUnclipped
-                ? { x: 150, y: -160, rotate: 35, scale: 2 }
+                ? { x: 150, y: -290, rotate: 35, scale: 2 }
                 : { x: -75, y: -135, rotate: 0, scale: 2 }
             }
             transition={{ type: "spring", stiffness: 200, damping: 20 }}
@@ -116,13 +110,9 @@ export default function AboutMeSection({
 
           {!isUnclipped && (
             <motion.div
-              className="absolute -translate-y-50 -translate-x-20 z-50 w-[30%] h-[30%]"
+              className="absolute -translate-y-50 -translate-x-20 z-50 w-[30%] h-[30%] pointer-events-none"
               initial={false}
-              animate={
-                isUnclipped
-                  ? { rotate: [0, 0, 0] }
-                  : { rotate: [0, -12, 12, -12, 12, 0] }
-              }
+              animate={{ rotate: [0, -12, 12, -12, 12, 0] }}
               transition={{
                 duration: 0.6,
                 repeat: Infinity,
@@ -130,7 +120,7 @@ export default function AboutMeSection({
                 ease: "easeInOut",
               }}
             >
-              <Image src={clickMe} alt="Click Me Text" fill></Image>
+              <Image src={clickMe} alt="Click Me Text" fill />
             </motion.div>
           )}
 
@@ -141,7 +131,7 @@ export default function AboutMeSection({
             initial={false}
             animate={
               isUnclipped
-                ? { x: -120, y: -283, scale: 1 }
+                ? { x: -120, y: -415, scale: 1 }
                 : { x: -120, y: -50, scale: 1 }
             }
             transition={{ type: "spring", stiffness: 180, damping: 22 }}
@@ -162,7 +152,7 @@ export default function AboutMeSection({
             initial={false}
             animate={
               isUnclipped
-                ? { x: -120, y: -283, scale: 0.9 }
+                ? { x: -120, y: -415, scale: 0.9 }
                 : { x: -120, y: -50, scale: 0.9 }
             }
             transition={{ type: "spring", stiffness: 180, damping: 22 }}
@@ -222,7 +212,7 @@ export default function AboutMeSection({
             initial={false}
             animate={
               isUnclipped
-                ? { x: 0, y: -235, scale: 1 }
+                ? { x: 0, y: -365, scale: 1 }
                 : { x: 0, y: 0, scale: 1 }
             }
             transition={{ type: "spring", stiffness: 180, damping: 22 }}
@@ -253,7 +243,7 @@ export default function AboutMeSection({
             initial={false}
             animate={
               isUnclipped
-                ? { x: 0, y: 100, scale: 1 }
+                ? { x: 0, y: -30, scale: 1 }
                 : { x: 0, y: 0, scale: 1 }
             }
             transition={{ type: "spring", stiffness: 180, damping: 22 }}
@@ -287,10 +277,10 @@ export default function AboutMeSection({
                 href="https://github.com/moonfaceisaac"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open Github profile"
                 onClick={(e) => e.stopPropagation()}
-              >
-                <div className="absolute w-[46%] h-[5%] ring-1 ring-inset cursor-pointer z-20 ring-black/0 translate-y-70 translate-x-20 "></div>
-              </a>
+                className="absolute w-[46%] h-[5%] cursor-pointer z-20 translate-y-70 translate-x-20"
+              />
               {/* LINKEDIN */}
               <SocialLogo
                 href="https://www.linkedin.com/in/thobias-zandisko-panjaitan-437452225"
@@ -304,10 +294,10 @@ export default function AboutMeSection({
                 href="https://www.linkedin.com/in/thobias-zandisko-panjaitan-437452225"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open LinkedIn profile"
                 onClick={(e) => e.stopPropagation()}
-              >
-                <div className="absolute w-[65%] h-[5%] ring-1 ring-inset cursor-pointer z-20 ring-black/0 translate-y-80 translate-x-20 "></div>
-              </a>
+                className="absolute w-[65%] h-[5%] cursor-pointer z-20 translate-y-80 translate-x-20"
+              />
               {/* EMAIL */}
               <SocialLogo
                 href="mailto:thoxir058@gmail.com"
@@ -321,10 +311,10 @@ export default function AboutMeSection({
                 href="mailto:thoxir058@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Send email to Thobias"
                 onClick={(e) => e.stopPropagation()}
-              >
-                <div className="absolute w-[30%] h-[5%] ring-1 ring-inset cursor-pointer z-20 ring-black/0 translate-y-88 translate-x-20 "></div>
-              </a>
+                className="absolute w-[30%] h-[5%] cursor-pointer z-20 translate-y-88 translate-x-20"
+              />
               {/* INSTAGRAM */}
               <SocialLogo
                 href="https://www.instagram.com/thobtobitob"
@@ -333,15 +323,15 @@ export default function AboutMeSection({
                 label="Instagram Profile"
                 className="translate-y-94 translate-x-10"
                 isUnclipped={isUnclipped}
-              />{" "}
+              />
               <a
                 href="https://www.instagram.com/thobtobitob"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open Instagram profile"
                 onClick={(e) => e.stopPropagation()}
-              >
-                <div className="absolute w-[20%] h-[5%] ring-1 ring-inset cursor-pointer z-20 ring-black/0 translate-y-95 translate-x-20 "></div>
-              </a>
+                className="absolute w-[20%] h-[5%] cursor-pointer z-20 translate-y-95 translate-x-20"
+              />
             </div>
           </motion.div>
 
@@ -352,7 +342,7 @@ export default function AboutMeSection({
             initial={false}
             animate={
               isUnclipped
-                ? { x: 0, y: 440, opacity: 1 }
+                ? { x: 0, y: 310, opacity: 1 }
                 : { x: 0, y: 0, opacity: 0.95 }
             }
             transition={{ type: "spring", stiffness: 180, damping: 22 }}

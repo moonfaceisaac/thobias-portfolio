@@ -29,6 +29,12 @@ export default function FolderContainer() {
     null,
   );
 
+  const openTab = (id: string) => {
+    setIsClosing(false);
+    setClosingSection(null);
+    setActiveTabId(id);
+  };
+
   const closeDossier = () => {
     if (activeSection) setClosingSection(activeSection); // remember it
     setIsClosing(true);
@@ -47,24 +53,23 @@ export default function FolderContainer() {
   const showSheet = !!activeTabId || isClosing;
 
   return (
-    <div className="w-full h-full  mx-auto px-4 py-6">
-      {/* Desktop: Side-by-Side (Dossier Left, ID Right) | Mobile: Stacked */}
-      {/* <div className="flex flex-col md:flex-row items-start justify-start gap-8"> */}
-      <div className="flex flex-col sm:flex-row gap-8 justify-between items-start">
+    <div className="w-full h-full mx-auto px-4 py-6">
+      {/* Desktop: Side-by-Side (ID Left, Dossier Right) | Mobile/Tablet: Stacked */}
+      <div className="flex flex-col md:flex-row gap-8 justify-between items-start">
         <div className="w-full md:w-[45%] flex justify-center">
-          {/* <div className="w-full md-flex-[2]"> */}
           <AboutMeSection
             isUnclipped={isUnclipped}
             onToggleUnclip={() => setIsUnclipped((prev) => !prev)}
           />
         </div>
         {/* DOSSIER SECTION (Takes larger width on desktop) */}
-        <div className="relative pl-13 z-0 h-[100%] w-full md:w-[55%] max-w-[1000px] bg-[#FF894A] flex flex-row items-start">
-          <div className="flex-1 min-h-full  z-20">
+        <div className="relative pl-13 pb-4 z-0 min-h-screen w-full md:w-[55%] max-w-[1000px] bg-[#FF894A] flex flex-row items-start">
+          <div className="flex-1 min-h-full z-20">
             {showSheet && sectionToRender && (
               <div className="relative z-0">
                 <div className="flex justify-between items-center mb-2">
                   <button
+                    type="button"
                     onClick={closeDossier}
                     className="text-xs font-mono text-white/90 hover:text-white underline cursor-pointer"
                   >
@@ -80,11 +85,12 @@ export default function FolderContainer() {
               {!activeTabId && (
                 <motion.div
                   key="cover"
-                  onClick={() => setActiveTabId("education")}
-                  className="absolute mr-14 h-[100%] ml-3 -inset-3 -bottom-4 -left-4 z-0 flex flex-col min-h-screen justify-between items-center cursor-pointer"
+                  onClick={() => openTab("education")}
+                  className="absolute inset-y-0 -left-4 -right-3 ml-3 mr-14 z-0 flex flex-col justify-between items-center cursor-pointer"
                   style={{
                     transformOrigin: "left center",
                     backfaceVisibility: "hidden",
+                    transformPerspective: 2000,
                   }}
                   initial={{ rotateY: -110, opacity: 1 }}
                   animate={{ rotateY: 0, opacity: 1 }}
@@ -92,11 +98,8 @@ export default function FolderContainer() {
                   transition={{ duration: 1.0, ease: [0.42, 0, 0.58, 1] }}
                   onAnimationComplete={handleCoverEnterComplete}
                 >
-                  <div className="absolute w-full h-[100%] z-20 flex items-start">
-                    <div
-                      className="relative min-h-[100%] flex-1 bg-[#FF894A] p-4 sm:p-6 h-screen min-w-full rounded-l-md shadow-2xl overflow-hidden border-l border-y border-white/20"
-                      style={{ perspective: "2000px" }}
-                    ></div>
+                  <div className="absolute inset-0 z-20 flex items-start">
+                    <div className="relative flex-1 bg-[#FF894A] p-4 sm:p-6 h-full min-w-full rounded-l-md shadow-2xl overflow-hidden border-l border-y border-white/20"></div>
                     {/* Map Texture Overlay */}
                     <div className="absolute inset-0 min-h-full pointer-events-none opacity-25 mix-blend-overlay">
                       <Image
@@ -107,9 +110,8 @@ export default function FolderContainer() {
                       />
                     </div>
                     {/* Stamp */}
-                    <div className="absolute h-[100%] flex w-full pt-10 pb-10 flex flex-col items-center justify-start">
-                      {/* <div className="flex max-h-[200px] flex-1 w-[600px] min-w-[100px] flex-row"> */}
-                      <div className="relative z-30 text-white/80 font-mono text-xs sm:text-sm pb-4 ">
+                    <div className="absolute h-full w-full pt-10 pb-10 flex flex-col items-center justify-start">
+                      <div className="relative z-30 text-white/80 font-mono text-xs sm:text-sm pb-4">
                         [ Click any tab on the right to open file dossier ]
                       </div>
                       <div className="relative w-[60%] min-w-[200px] max-w-[600px] aspect-[3/1] z-30">
@@ -127,7 +129,7 @@ export default function FolderContainer() {
             </AnimatePresence>
           </div>
           {/* Right Vertical Tabs (Navbar) */}
-          <div className="relative flex flex-col gap-2 pt-20 -ml-5 mr-1  z-10">
+          <div className="relative flex flex-col gap-2 pt-20 -ml-5 mr-1 z-10">
             {TABS.map((tab) => (
               <FolderTab
                 key={tab.id}
@@ -135,13 +137,11 @@ export default function FolderContainer() {
                 label={tab.label}
                 color={tab.color}
                 isActive={activeTabId === tab.id}
-                onClick={() => setActiveTabId(tab.id)}
+                onClick={() => openTab(tab.id)}
               />
             ))}
           </div>
         </div>
-
-        {/* ID CARD & ABOUT ME SECTION (Right side on desktop) */}
       </div>
     </div>
   );

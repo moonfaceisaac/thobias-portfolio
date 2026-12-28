@@ -1,37 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { PortfolioSection, ProjectItem } from "@/data/portfolioData";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import TabHeader from "@/data/TabHeader";
 import SectionRenderer from "@/data/SectionRenderer";
-
-// images
-import mecEvents1 from "../../assets/screenshots/mec-events-1.jpg";
-import mecComp1 from "../../assets/screenshots/mec-comp-1.jpg";
-import mecComp2 from "../../assets/screenshots/mec-comp-2.jpg";
-import mecComp3 from "../../assets/screenshots/mec-comp-3.jpg";
-import mecComp4 from "../../assets/screenshots/mec-comp-4.jpg";
-import mecComp5 from "../../assets/screenshots/mec-comp-5.jpg";
-import gradCeremony from "../../assets/screenshots/graduation-ceremony-3.jpg";
-import gradCeremony2 from "../../assets/screenshots/graduation-ceremony-1.jpg";
-
-import tape from "../../assets/svg/tape.svg";
-
-
 
 interface DocumentSheetProps {
   section: PortfolioSection;
 }
 
-
 export default function DocumentSheet({ section }: DocumentSheetProps) {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null,
   );
-  const isMobile = useMediaQuery("(max-width: 767px)");
+  const [prevSectionId, setPrevSectionId] = useState(section.id);
+
+  if (prevSectionId !== section.id) {
+    setPrevSectionId(section.id);
+    setSelectedProject(null);
+  }
 
   return (
     <AnimatePresence mode="wait">
@@ -75,6 +63,7 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
                     {section.projects?.map((proj) => (
                       <div key={proj.id}>
                         <button
+                          type="button"
                           onClick={() => setSelectedProject(proj)}
                           className="font-serif text-base sm:text-lg font-bold text-[#2D2825] hover:text-[#27AA5E] underline decoration-dotted transition-colors cursor-pointer"
                         >
@@ -88,6 +77,7 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
                 // Individual Project Detail View
                 <div>
                   <button
+                    type="button"
                     onClick={() => setSelectedProject(null)}
                     className="text-xs font-mono font-bold text-[#27AA5E] hover:underline mb-4 inline-block cursor-pointer"
                   >
