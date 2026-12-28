@@ -32,17 +32,13 @@ export default function StickyNoteHighlights() {
             key={item.label}
             className="relative w-36 h-36 sm:w-40 sm:h-40 select-none"
           >
-            {/* Swinging flat sticky note pivoted at the thumbtack */}
+            {/* Swinging flat sticky note pivoted at the thumbtack (transform-only GPU animation) */}
             <motion.div
-              className="relative w-full h-full drop-shadow-[0_8px_12px_rgba(0,0,0,0.45)]"
+              className="relative w-full h-full will-change-transform shadow-[0_10px_18px_rgba(0,0,0,0.42)]"
               style={{ transformOrigin: "50% 15%" }}
               initial={{ rotate: angle.rest }}
-              whileHover={{
-                rotate: angle.hover,
-                y: -2,
-                filter: "drop-shadow(0 14px 18px rgba(0,0,0,0.55))",
-              }}
-              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+              whileHover={{ rotate: angle.hover, y: -3 }}
+              transition={{ type: "spring", stiffness: 280, damping: 20 }}
             >
               <svg
                 viewBox="0 0 150 150"

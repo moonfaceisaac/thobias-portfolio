@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { clsx } from 'clsx';
+import { clsx } from "clsx";
 
 interface FolderTabProps {
   id: string;
@@ -10,18 +10,28 @@ interface FolderTabProps {
   onClick: () => void;
 }
 
-export default function FolderTab({ label, color, isActive, onClick }: FolderTabProps) {
+export default function FolderTab({
+  label,
+  color,
+  isActive,
+  onClick,
+}: FolderTabProps) {
   return (
     <button
+      type="button"
+      role="tab"
+      aria-selected={isActive}
       onClick={onClick}
       style={{ backgroundColor: color }}
       className={clsx(
-        'relative w-10 sm:w-13 h-24 sm:h-28 text-white font-changa text-xs sm:text-base tracking-wide transition-all duration-200 select-none cursor-pointer flex items-center justify-center',
-        'rounded-r-md shadow-md hover:brightness-110 focus:outline-none',
-        isActive ? 'z-30 translate-x-2 shadow-xl ring-1 ring-inset ring-white/40' : 'z-10 opacity-90 hover:opacity-100 hover:translate-x-1'
+        "relative flex-1 min-h-[96px] w-13 sm:w-15 -ml-3 pl-3 tab-trapezoid-right text-white font-changa text-xs sm:text-base tracking-wide transition-all duration-200 select-none cursor-pointer flex items-center justify-center",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-white",
+        isActive
+          ? "z-30"
+          : "z-10 brightness-90 hover:brightness-105 hover:translate-x-1.5",
       )}
     >
-      <span className="-rotate-90 whitespace-nowrap origin-center">
+      <span className="rotate-90 whitespace-nowrap origin-center">
         {label}
       </span>
     </button>

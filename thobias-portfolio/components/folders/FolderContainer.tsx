@@ -5,10 +5,7 @@ import Image from "next/image";
 import FolderTab from "./FolderTab";
 import DocumentSheet from "../documents/DocumentSheet";
 import AboutMeSection from "../id-card/AboutMeSection";
-import {
-  PORTFOLIO_DATA,
-  PortfolioSection,
-} from "@/data/portfolioData";
+import { PORTFOLIO_DATA, PortfolioSection } from "@/data/portfolioData";
 import { motion, AnimatePresence } from "framer-motion";
 
 import stampSvg from "../../assets/svg/not-confidential-stamp2.svg";
@@ -64,16 +61,19 @@ export default function FolderContainer() {
     }
   };
 
-  // Pure scroll-driven toggle for both the hero stack AND the dossier
+  // Pure scroll-driven toggle for both the hero stack AND the dossier (rAF-throttled)
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+
+    const updateFromScroll = () => {
+      rafId = 0;
       const y = window.scrollY;
 
       // 1. Hero stacked cards: unclip on scroll down, re-clip on scroll back up
       if (y > 90) {
-        setIsUnclipped(true);
+        setIsUnclipped((prev) => (prev ? prev : true));
       } else if (y < 30) {
-        setIsUnclipped(false);
+        setIsUnclipped((prev) => (prev ? false : prev));
       }
 
       // 2. Dossier: auto-open when scrolled into dossier / near bottom, auto-close when scrolled back up
@@ -84,7 +84,6 @@ export default function FolderContainer() {
       const vh = window.innerHeight;
       const nearBottom = vh + y >= document.documentElement.scrollHeight - 140;
 
-      // Scrolled back up above the dossier -> auto-close & reset manualClose lock
       if (dossierTop > vh * 0.72 || y < 120) {
         manualCloseRef.current = false;
         if (activeTabRef.current) {
@@ -93,7 +92,6 @@ export default function FolderContainer() {
         return;
       }
 
-      // Scrolled down into the dossier / near bottom -> auto-open to Project tab
       if (
         !activeTabRef.current &&
         !manualCloseRef.current &&
@@ -103,28 +101,61 @@ export default function FolderContainer() {
       }
     };
 
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateFromScroll);
+      }
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [openTab, closeDossier]);
 
   const sectionToRender = activeSection ?? closingSection;
   const showSheet = !!activeTabId || isClosing;
+
+  // Color of the divider sheet visible behind the cover (matches top tab when closed, active tab when open)
+  const dividerColor = sectionToRender?.color ?? TABS[0].color;
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-8 flex flex-col items-center gap-10">
       {/* 1. HERO: Centered Scroll-to-Unclip ID Card, Business Card & About Me */}
       <AboutMeSection isUnclipped={isUnclipped} />
 
-      {/* 2. FULL-WIDTH MANILA DOSSIER */}
+      {/* 2. FIGMA-ACCURATE FIXED-HEIGHT MANILA DOSSIER */}
       <div
         id="dossier"
         ref={dossierRef}
-        className="relative pl-13 pb-4 z-0 min-h-[780px] w-full max-w-4xl bg-[#FF894A] rounded-sm shadow-2xl flex flex-row items-start"
+        className={`relative w-full max-w-4xl flex flex-row items-stretch ${
+          showSheet
+            ? "min-h-[900px] md:h-[min(123vh,1260px)]"
+            : "h-[900px] md:h-[min(123vh,1260px)]"
+        }`}
       >
-        <div className="flex-1 min-h-full z-20">
+        {/* LEFT ORANGE FOLDER SPINE (peeks out on the left when opened, like Figma Pic 2) */}
+        <div className="relative z-20 w-7 sm:w-11 shrink-0 bg-[#FF894A] rounded-l-sm overflow-hidden border-y border-l border-white/15">
+          <div className="absolute inset-0 pointer-events-none opacity-25 mix-blend-overlay">
+            <Image
+              src={folderTexture}
+              alt=""
+              fill
+              className="object-cover"
+            />
+          </div>
+        </div>
+
+        {/* MAIN COLORED DIVIDER BODY (merges seamlessly into the active right trapezoid tab) */}
+        <div
+          className="relative z-20 flex-1 min-w-0 flex flex-col transition-colors duration-300"
+          style={{ backgroundColor: dividerColor }}
+        >
           {showSheet && sectionToRender && (
-            <div className="relative z-0">
-              <div className="flex justify-between items-center mb-2 pt-3 pr-4">
+            <div className="flex flex-col h-full min-h-0">
+              {/* Top colored divider margin with Close button */}
+              <div className="flex items-center justify-between px-4 sm:px-6 pt-3 pb-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => closeDossier(true)}
@@ -132,63 +163,25 @@ export default function FolderContainer() {
                 >
                   ← Close Dossier Cover
                 </button>
+                <span className="hidden md:inline font-mono text-[11px] text-white/75">
+                  Scroll inside paper ↓
+                </span>
               </div>
-              <DocumentSheet section={sectionToRender} />
+
+              {/* Beige Ring-Bound Notebook Sheet (fixed & scrollable on desktop, natural on mobile) */}
+              <div className="flex-1 min-h-0 px-3 sm:px-5 pb-4 sm:pb-5 flex">
+                <DocumentSheet section={sectionToRender} />
+              </div>
             </div>
           )}
-
-          {/* COVER — sits on top of the sheet, flips open in 3D */}
-          <AnimatePresence initial={false}>
-            {!activeTabId && (
-              <motion.div
-                key="cover"
-                onClick={() => openTab("project")}
-                className="absolute inset-y-0 -left-4 -right-3 ml-3 mr-14 z-0 flex flex-col justify-between items-center cursor-pointer"
-                style={{
-                  transformOrigin: "left center",
-                  backfaceVisibility: "hidden",
-                  transformPerspective: 2000,
-                }}
-                initial={{ rotateY: -110, opacity: 1 }}
-                animate={{ rotateY: 0, opacity: 1 }}
-                exit={{ rotateY: -110, opacity: 1 }}
-                transition={{ duration: 1.0, ease: [0.42, 0, 0.58, 1] }}
-                onAnimationComplete={handleCoverEnterComplete}
-              >
-                <div className="absolute inset-0 z-20 flex items-start">
-                  <div className="relative flex-1 bg-[#FF894A] p-4 sm:p-6 h-full min-w-full rounded-l-md shadow-2xl overflow-hidden border-l border-y border-white/20" />
-                  {/* Map Texture Overlay */}
-                  <div className="absolute inset-0 min-h-full pointer-events-none opacity-25 mix-blend-overlay">
-                    <Image
-                      src={folderTexture}
-                      alt="Folder texture"
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  {/* Stamp */}
-                  <div className="absolute h-full w-full px-6 pt-14 pb-10 flex flex-col items-center justify-start">
-                    <div className="relative z-30 text-white/85 font-mono text-xs sm:text-sm pb-5 text-center">
-                      [ Scroll down or click any tab on the right to open
-                      dossier ]
-                    </div>
-                    <div className="relative w-[65%] min-w-[200px] max-w-[520px] aspect-[3/1] z-30">
-                      <Image
-                        src={stampSvg}
-                        alt="Not Confidential Stamp"
-                        fill
-                        className="object-contain -rotate-3"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
 
-        {/* Right Vertical Tabs (Navbar) */}
-        <div className="relative flex flex-col gap-2 pt-20 -ml-5 mr-1 z-10">
+        {/* RIGHT VERTICAL ANGLED TRAPEZOID TABS (spanning full height of folder like Figma Pics 1 & 2) */}
+        <div
+          role="tablist"
+          aria-label="Portfolio sections"
+          className="relative flex flex-col gap-1 py-2 shrink-0"
+        >
           {TABS.map((tab) => (
             <FolderTab
               key={tab.id}
@@ -200,6 +193,63 @@ export default function FolderContainer() {
             />
           ))}
         </div>
+
+        {/* ORANGE FRONT COVER (sits over left spine + divider, leaving ~22px of top colored divider + tabs peeking on right like Figma Pic 1) */}
+        <AnimatePresence initial={false}>
+          {!activeTabId && (
+            <motion.div
+              key="cover"
+              role="button"
+              tabIndex={0}
+              aria-label="Open portfolio dossier"
+              onClick={() => openTab("project")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openTab("project");
+                }
+              }}
+              className="absolute inset-y-0 left-0 right-14 sm:right-18 z-40 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-l-sm will-change-transform"
+              style={{
+                transformOrigin: "left center",
+                backfaceVisibility: "hidden",
+                transformPerspective: 2000,
+              }}
+              initial={{ rotateY: -110, opacity: 1 }}
+              animate={{ rotateY: 0, opacity: 1 }}
+              exit={{ rotateY: -110, opacity: 1 }}
+              transition={{ duration: 0.8, ease: [0.42, 0, 0.58, 1] }}
+              onAnimationComplete={handleCoverEnterComplete}
+            >
+              <div className="relative w-full h-full bg-[#FF894A] rounded-l-sm overflow-hidden border border-white/15 flex flex-col items-center justify-start px-6 pt-14 sm:pt-20">
+                {/* Map Texture Overlay */}
+                <div className="absolute inset-0 pointer-events-none opacity-25 mix-blend-overlay">
+                  <Image
+                    src={folderTexture}
+                    alt="Folder texture"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+
+                {/* Subtle hint */}
+                <div className="relative z-10 text-white/85 font-mono text-xs sm:text-sm pb-6 text-center">
+                  [ Scroll down or click any tab on the right to open dossier ]
+                </div>
+
+                {/* NOT CONFIDENTIAL Stamp */}
+                <div className="relative w-[72%] min-w-[200px] max-w-[520px] aspect-[3/1] z-10">
+                  <Image
+                    src={stampSvg}
+                    alt="Not Confidential Stamp"
+                    fill
+                    className="object-contain -rotate-3"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

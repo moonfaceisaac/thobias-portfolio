@@ -8,9 +8,57 @@
     font-family: var(--font-changa-one), cursive;
   }
   
-  /* Trapezoid shape for folder tabs */
-  .tab-trapezoid {
-    clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+  /* Vertical right-side trapezoid shape for dossier folder tabs */
+  .tab-trapezoid-right {
+    clip-path: polygon(0% 0%, 100% 8%, 100% 92%, 0% 100%);
+  }
+
+  /* Subtle vintage scrollbar for scrollable notebook sheet */
+  .dossier-scroll::-webkit-scrollbar {
+    width: 7px;
+  }
+  .dossier-scroll::-webkit-scrollbar-track {
+    background: rgba(61, 50, 44, 0.08);
+    border-radius: 4px;
+  }
+  .dossier-scroll::-webkit-scrollbar-thumb {
+    background: rgba(61, 50, 44, 0.28);
+    border-radius: 4px;
+  }
+  .dossier-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(61, 50, 44, 0.45);
+  }
+}
+
+/* Pure-CSS GPU-composited shine sweep for clickable Business Card social icons */
+@keyframes social-shine-sweep {
+  0%, 72% {
+    transform: translate3d(-160%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(180%, 0, 0) skewX(-20deg);
+  }
+}
+
+.social-shine {
+  animation: social-shine-sweep 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-shine {
+    animation: none;
+    display: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 

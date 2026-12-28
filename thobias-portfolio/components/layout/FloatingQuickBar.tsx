@@ -7,12 +7,21 @@ export default function FloatingQuickBar() {
   const [cvNotice, setCvNotice] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setVisible(window.scrollY > 360);
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const next = window.scrollY > 360;
+      setVisible((prev) => (prev === next ? prev : next));
     };
-    onScroll();
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleCvClick = () => {

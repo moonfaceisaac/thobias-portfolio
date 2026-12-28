@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -15,7 +15,13 @@ interface DocumentSheetProps {
   section: PortfolioSection;
 }
 
-const PROJECT_FILTERS = ["All", "ML / AI", "Full-Stack", "Mobile", "Utility"] as const;
+const PROJECT_FILTERS = [
+  "All",
+  "ML / AI",
+  "Full-Stack",
+  "Mobile",
+  "Utility",
+] as const;
 
 function getProjectThumbnail(project: ProjectItem) {
   for (const block of project.blocks ?? []) {
@@ -32,12 +38,20 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
   );
   const [activeFilter, setActiveFilter] = useState<string>("All");
   const [prevSectionId, setPrevSectionId] = useState(section.id);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   if (prevSectionId !== section.id) {
     setPrevSectionId(section.id);
     setSelectedProject(null);
     setActiveFilter("All");
   }
+
+  // Scroll the notebook paper back to the top whenever the tab or selected project changes
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+    }
+  }, [section.id, selectedProject]);
 
   const projects = section.projects ?? [];
   const filteredProjects =
@@ -54,39 +68,34 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
       : null;
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={section.id + (selectedProject ? selectedProject.id : "list")}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.2 }}
-        className="relative w-full mt-12 flex min-h-[720px]"
+    <div
+      className="relative flex-1 flex flex-col w-full md:h-full bg-[#FFF9E6] text-[#2D2825] text-sm rounded-sm shadow-xl border border-[#E6D5B8] overflow-hidden"
+      lang="en"
+    >
+      {/* Left Margin Ring-Binder Holes (pinned along the left edge of the paper) */}
+      <div className="absolute left-2.5 sm:left-4 top-4 bottom-4 flex flex-col justify-between py-1 pointer-events-none z-20">
+        {Array.from({ length: 20 }).map((_, i) => (
+          <div
+            key={i}
+            className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full shadow-inner transition-colors duration-300"
+            style={{ backgroundColor: section.color }}
+          />
+        ))}
+      </div>
+
+      {/* Scrollable Inner Notebook Content (fixed & scrollable on desktop, natural on mobile) */}
+      <div
+        ref={scrollRef}
+        className="flex-1 min-h-0 md:overflow-y-auto dossier-scroll pl-9 sm:pl-14 pr-4 sm:pr-8 py-5 sm:py-7"
       >
-        {/* 1. COLORED FOLDER SHEET BACKING */}
-        <div
-          className="absolute flex-1 -ml-8 mr-6 -inset-3 -top-10 -bottom-4 -left-4 rounded-l-md shadow-2xl z-10 border-l border-y border-white/20"
-          style={{ backgroundColor: section.color }}
-        />
-
-        {/* 2. BEIGE NOTEBOOK PAPER SHEET */}
-        <div
-          className="relative max-sm:flex-1 sm:-ml-8 -ml-11 z-10 mr-4 w-full bg-[#FFF9E6] text-[#2D2825] text-sm sm:p-8 p-4 rounded-sm shadow-xl border border-[#E6D5B8]"
-          lang="en"
-        >
-          {/* Left Margin Ring-Binder Holes */}
-          <div className="absolute left-2 sm:left-4 top-4 bottom-4 flex flex-col justify-between py-2 pointer-events-none">
-            {Array.from({ length: 14 }).map((_, i) => (
-              <div
-                key={i}
-                className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full shadow-inner"
-                style={{ backgroundColor: section.color }}
-              />
-            ))}
-          </div>
-
-          {/* Inner Notebook Content */}
-          <div className="pl-6 sm:pl-10 pr-1 sm:pr-2">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={section.id + (selectedProject ? selectedProject.id : "list")}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+          >
             {/* PROJECT TAB — CASE-FILE CARDS OR DETAIL VIEW */}
             {section.id === "project" ? (
               !selectedProject ? (
@@ -119,7 +128,7 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4">
                     {filteredProjects.map((proj) => {
                       const thumb = getProjectThumbnail(proj);
                       return (
@@ -183,7 +192,7 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
                 </div>
               ) : (
                 // Individual Project Case Study View
-                <div>
+                <div className="pb-4">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
@@ -283,14 +292,15 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
                         onClick={() => setSelectedProject(nextProject)}
                         className="font-mono text-xs font-bold text-[#27AA5E] hover:underline cursor-pointer"
                       >
-                        Next Case File: {nextProject.shortTitle ?? nextProject.title} →
+                        Next Case File:{" "}
+                        {nextProject.shortTitle ?? nextProject.title} →
                       </button>
                     </div>
                   )}
                 </div>
               )
             ) : (
-              <>
+              <div className="pb-4">
                 <TabHeader
                   title={section.title}
                   date={section.date}
@@ -325,11 +335,14 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
                 {section.blocks?.map((block, i) => (
                   <SectionRenderer key={block.id ?? i} block={block} />
                 ))}
-              </>
+              </div>
             )}
-          </div>
-        </div>
-      </motion.div>
-    </AnimatePresence>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Subtle bottom paper-scroll fade cue on desktop */}
+      <div className="hidden md:block pointer-events-none absolute bottom-0 inset-x-0 h-8 bg-gradient-to-t from-[#FFF9E6] to-transparent z-10" />
+    </div>
   );
 }

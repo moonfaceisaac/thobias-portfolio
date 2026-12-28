@@ -1,7 +1,7 @@
 "use client";
 
 import type { StaticImageData } from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import {
   createContext,
   useContext,
@@ -31,10 +31,12 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   const [image, setImage] = useState<LightboxImage | null>(null);
 
   return (
-    <LightboxContext.Provider value={{ open: setImage }}>
-      {children}
-      <Lightbox image={image} onClose={() => setImage(null)} />
-    </LightboxContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <LightboxContext.Provider value={{ open: setImage }}>
+        {children}
+        <Lightbox image={image} onClose={() => setImage(null)} />
+      </LightboxContext.Provider>
+    </MotionConfig>
   );
 }
 

@@ -61,8 +61,9 @@ export default function AboutMeSection({
 
   const springTransition = {
     type: "spring" as const,
-    stiffness: 170,
-    damping: 22,
+    stiffness: 60,
+    damping: 16,
+    mass: 1.05,
   };
 
   return (
@@ -74,10 +75,10 @@ export default function AboutMeSection({
           : "↓ Scroll down to unclip Business Card & About Me"}
       </p>
 
-      {/* Scaled physical desk stage — all 3 real cards stay mounted in one stack */}
+      {/* Scaled physical desk stage — no height transition to avoid 60fps layout reflow */}
       <div
         ref={wrapperRef}
-        className={`relative w-full mx-auto transition-[height] duration-500 ease-out ${
+        className={`relative w-full mx-auto ${
           isDesktop ? "max-w-[960px]" : "max-w-[500px]"
         }`}
         style={{ height: designH * scale }}
@@ -97,34 +98,42 @@ export default function AboutMeSection({
           >
             {/* Paperclip */}
             <motion.div
-              className="absolute z-50 pointer-events-none"
+              className="absolute z-50 pointer-events-none will-change-transform"
               initial={false}
               animate={
                 isUnclipped
                   ? { x: 195, y: -145, rotate: 35, scale: 2 }
                   : { x: -75, y: -135, rotate: 0, scale: 2 }
               }
-              transition={{ type: "spring", stiffness: 200, damping: 20 }}
+              transition={{
+                type: "spring",
+                stiffness: 50,
+                damping: 21,
+              }}
             >
               <motion.div
+                className="will-change-transform"
                 animate={
                   isUnclipped
-                    ? { rotate: [0, 0, 0] }
-                    : { rotate: [0, -12, 12, -12, 12, 0] }
+                    ? { rotate: 0 }
+                    : { rotate: [0, -10, 10, -10, 10, 0] }
                 }
-                transition={{
-                  duration: 0.6,
-                  repeat: Infinity,
-                  repeatDelay: 1,
-                  ease: "easeInOut",
-                }}
+                transition={
+                  isUnclipped
+                    ? { duration: 0.2 }
+                    : {
+                        duration: 0.6,
+                        repeat: Infinity,
+                        repeatDelay: 1.4,
+                        ease: "easeInOut",
+                      }
+                }
               >
                 <Image
                   src={isUnclipped ? paperclipUnclipSvg : paperclipSvg}
                   alt="Paperclip"
                   width={15}
                   height={65}
-                  className="drop-shadow-md"
                   priority
                 />
               </motion.div>
@@ -164,28 +173,27 @@ export default function AboutMeSection({
                   <motion.path
                     d="M10,80 Q90,80 170,80"
                     stroke="#81f871"
-                    strokeWidth={70}
+                    strokeWidth={64}
                     strokeLinecap="square"
                     strokeDasharray={1}
                     pathLength={1}
                     fill="none"
-                    opacity={0.6}
-                    style={{ filter: "blur(6px)" }}
+                    opacity={0.4}
                     initial={{ strokeDashoffset: 1 }}
                     animate={{ strokeDashoffset: 0 }}
-                    transition={{ duration: 3, ease: "easeOut" }}
+                    transition={{ duration: 1.4, ease: "easeOut" }}
                   />
                   <motion.path
                     d="M10,80 Q90,80 170,80"
                     stroke="#81f871"
-                    strokeWidth={50}
+                    strokeWidth={48}
                     strokeLinecap="square"
                     strokeDasharray={1}
                     pathLength={1}
                     fill="none"
                     initial={{ strokeDashoffset: 1 }}
                     animate={{ strokeDashoffset: 0 }}
-                    transition={{ duration: 3, ease: "easeOut" }}
+                    transition={{ duration: 1.4, ease: "easeOut" }}
                   />
                 </svg>
                 <Image
@@ -200,7 +208,7 @@ export default function AboutMeSection({
 
             {/* LAYER 1 (Top): Computing License ID Card */}
             <motion.div
-              className="absolute z-30 drop-shadow-2xl"
+              className="absolute z-30 will-change-transform"
               initial={false}
               animate={{ x: 0, y: 0, scale: 1 }}
               transition={springTransition}
@@ -226,7 +234,7 @@ export default function AboutMeSection({
 
             {/* LAYER 2 (Middle): Business Card — slides physically out from underneath ID Card */}
             <motion.div
-              className="absolute z-20 drop-shadow-2xl"
+              className="absolute z-20 will-change-transform"
               initial={false}
               animate={
                 isUnclipped
@@ -262,6 +270,7 @@ export default function AboutMeSection({
                   label="Github profile"
                   className="translate-y-69 translate-x-10"
                   isUnclipped={isUnclipped}
+                  delayIndex={0}
                 />
                 <a
                   href="https://github.com/moonfaceisaac"
@@ -280,6 +289,7 @@ export default function AboutMeSection({
                   label="LinkedIn profile"
                   className="translate-y-78 translate-x-10"
                   isUnclipped={isUnclipped}
+                  delayIndex={1}
                 />
                 <a
                   href="https://www.linkedin.com/in/thobias-zandisko-panjaitan-437452225"
@@ -298,6 +308,7 @@ export default function AboutMeSection({
                   label="Email Address"
                   className="translate-y-86 translate-x-10"
                   isUnclipped={isUnclipped}
+                  delayIndex={2}
                 />
                 <a
                   href="mailto:thoxir058@gmail.com"
@@ -316,6 +327,7 @@ export default function AboutMeSection({
                   label="Instagram Profile"
                   className="translate-y-94 translate-x-10"
                   isUnclipped={isUnclipped}
+                  delayIndex={3}
                 />
                 <a
                   href="https://www.instagram.com/thobtobitob"
@@ -330,7 +342,7 @@ export default function AboutMeSection({
 
             {/* LAYER 3 (Bottom): About Me Sheet — peeks out when clipped, slides physically out when unclipped */}
             <motion.div
-              className="absolute z-10 drop-shadow-xl"
+              className="absolute z-10 will-change-transform"
               initial={false}
               animate={
                 isUnclipped

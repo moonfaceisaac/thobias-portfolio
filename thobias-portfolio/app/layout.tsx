@@ -16,8 +16,37 @@ const changaOne = Changa_One({
 });
 
 export const metadata: Metadata = {
-  title: "Thobias' Portfolio",
-  description: 'Personal Portfolio Archive & Dossier System',
+  title: "Thobias Zandisko Panjaitan — Full-Stack Web Developer & Data Analyst",
+  description:
+    "Interactive dossier portfolio of Thobias Zandisko Panjaitan — Computer Science graduate (3.56 GPA), Full-Stack Web Developer & Data Analyst building web systems and applied ML tools.",
+  keywords: [
+    "Thobias Zandisko Panjaitan",
+    "Full-Stack Web Developer",
+    "Data Analyst",
+    "Machine Learning",
+    "Next.js",
+    "React",
+    "Portfolio",
+    "Medan",
+  ],
+  authors: [{ name: "Thobias Zandisko Panjaitan" }],
+  openGraph: {
+    title: "Thobias Zandisko Panjaitan — Portfolio",
+    description:
+      "Full-Stack Web Developer & Data Analyst — explore projects, experience, and case files.",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Thobias Zandisko Panjaitan — Portfolio",
+    description:
+      "Full-Stack Web Developer & Data Analyst — explore projects, experience, and case files.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

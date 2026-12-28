@@ -21,9 +21,18 @@ export default function TapedImage({
   const { open } = useLightbox();
   return (
     <div
-      className={`relative ${className} hover:cursor-zoom-in`}
+      role="button"
+      tabIndex={0}
+      aria-label={`View full size image: ${alt}`}
+      className={`relative ${className} hover:cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[#27AA5E] rounded-sm`}
       style={{ aspectRatio: ratio }}
       onClick={() => open({ src, alt })}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open({ src, alt });
+        }
+      }}
     >
       {/* Photo */}
       <Image
