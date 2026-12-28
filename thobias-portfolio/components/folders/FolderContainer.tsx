@@ -9,7 +9,7 @@ import { PORTFOLIO_DATA, PortfolioSection } from "@/data/portfolioData";
 import { motion, AnimatePresence } from "framer-motion";
 
 import stampSvg from "../../assets/svg/not-confidential-stamp2.svg";
-import folderTexture from "../../assets/textures/folder-map-texture.png";
+import folderTexture from "../../assets/textures/folder-map-texture.webp";
 
 const TABS = [
   { id: "education", label: "Education", color: "#6045C3" },

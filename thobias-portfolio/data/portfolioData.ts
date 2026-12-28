@@ -10,14 +10,14 @@ import gradCeremony from "../assets/screenshots/graduation-ceremony-3.jpg";
 // PROJECT
 // EASE-R FOOD RECSYS
 import signIn from "../assets/screenshots/projects/Food RecSys/Sign In.png";
-import homeRecSys from "../assets/screenshots/projects/Food RecSys/Halaman Home Belum Interaksi.png";
-import homeRecommended from "../assets/screenshots/projects/Food RecSys/Halaman Home Interacted.png";
+import homeRecSys from "../assets/screenshots/projects/Food RecSys/Halaman Home Belum Interaksi.webp";
+import homeRecommended from "../assets/screenshots/projects/Food RecSys/Halaman Home Interacted.webp";
 import result1 from "../assets/screenshots/projects/Food RecSys/Result1.png";
 import result2 from "../assets/screenshots/projects/Food RecSys/Result2.png";
 
 // LearnTic
-import dasborGuru from "../assets/screenshots/projects/LearnTic/DasborGuru.png";
-import dasborGuru2 from "../assets/screenshots/projects/LearnTic/DasborGuru2.png";
+import dasborGuru from "../assets/screenshots/projects/LearnTic/DasborGuru.webp";
+import dasborGuru2 from "../assets/screenshots/projects/LearnTic/DasborGuru2.webp";
 import dasborOrangTua from "../assets/screenshots/projects/LearnTic/DasborOrangTua.png";
 import dasborSiswa from "../assets/screenshots/projects/LearnTic/DasborSiswa.png";
 
@@ -35,9 +35,9 @@ import klienFitur1 from "../assets/screenshots/projects/System Information Admin
 import loginNotaris from "../assets/screenshots/projects/System Information Administration Notary Office/LogIn.png";
 
 // Smoking Activity Detector
-import home from "../assets/screenshots/projects/Smoking Activity Detector/home.png";
-import smoking from "../assets/screenshots/projects/Smoking Activity Detector/smoking.png";
-import notSmoking from "../assets/screenshots/projects/Smoking Activity Detector/notsmoking.png";
+import home from "../assets/screenshots/projects/Smoking Activity Detector/home.webp";
+import smoking from "../assets/screenshots/projects/Smoking Activity Detector/smoking.webp";
+import notSmoking from "../assets/screenshots/projects/Smoking Activity Detector/notsmoking.webp";
 
 //Facility Tracker
 import dashboardft from "../assets/screenshots/projects/Facility Tracker/dashboard-ft.png"

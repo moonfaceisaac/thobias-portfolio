@@ -10,7 +10,7 @@ import specText from "../../assets/svg/specialization-text.svg";
 import paperclipSvg from "../../assets/svg/paperclip-clipped.svg";
 import paperclipUnclipSvg from "../../assets/svg/paperclip-unclipped.svg";
 import cardTexture from "../../assets/textures/card-texture.png";
-import thobiasPic from "../../assets/svg/thobiaspic.svg";
+import thobiasPic from "../../assets/screenshots/thobiaspic.webp";
 import businessCard from "../../assets/svg/business-card-no-logo-final.svg";
 import clickMe from "../../assets/svg/click-me4.svg";
 
