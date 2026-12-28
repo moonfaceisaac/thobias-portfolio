@@ -60,11 +60,33 @@ export interface ContentBlock {
 export interface ProjectItem {
   id: string;
   title: string;
+  shortTitle?: string;
+  category: "ML / AI" | "Full-Stack" | "Mobile" | "Utility";
+  role: string;
+  pitch: string;
+  metric?: string;
   date: string;
   prodi: string;
   tags: string[];
+  githubUrl?: string;
+  liveUrl?: string;
   blocks?: ContentBlock[];
 }
+
+export const QUICK_HIGHLIGHTS = [
+  { value: "3.56", label: "CS GPA · 3 yrs 8 mos" },
+  { value: "150+", label: "Students Mentored" },
+  { value: "7", label: "Shipped Projects" },
+  { value: "NUDC '24", label: "Regional Finalist" },
+];
+
+export const RECRUITER_BRIEF = [
+  { label: "Frontend", value: "React, Next.js, Vue.js, TypeScript, Tailwind CSS" },
+  { label: "Backend", value: "Node.js, Express, Laravel (PHP), Java Spring Boot, Flask" },
+  { label: "ML & Data", value: "Python, EASE-R, Neural Networks (FNN/CNN), SQL, Pandas" },
+  { label: "Databases & Mobile", value: "PostgreSQL, MySQL, MongoDB, Prisma, Flutter, Firebase" },
+  { label: "Logistics", value: "Medan, Indonesia (UTC+7) · Remote or Onsite · Fluent English (NUDC)" },
+];
 
 export interface PortfolioSection {
   id: "education" | "experience" | "project" | "hobbies";
@@ -193,9 +215,15 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
         id: "food-recsys",
         title:
           "Food Recipe System Recommendation Using Collaborative Filtering with EASE-R Model",
+        shortTitle: "Food Recipe Recommendation (EASE-R)",
+        category: "ML / AI",
+        role: "ML & Full-Stack Developer",
+        pitch:
+          "Real-time collaborative filtering engine that adapts recipe suggestions after every user rating.",
+        metric: "Outperformed popularity baseline on Recall@10 & NDCG@10",
         date: "2026",
         prodi: "Teknik Informatika",
-        tags: ["EASE-R", "Collaborative Filtering", "System Recommendation", "ReactJS"],
+        tags: ["EASE-R", "Collaborative Filtering", "Python", "ReactJS"],
         blocks: [
           {
             id: "overview",
@@ -223,8 +251,8 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
             id: "tech-stack-&-architecture",
             title: "TECH STACK & ARCHITECTURE",
             details: [
-              "Dart · Flutter · Firebase (Cloud Firestore)",
-              "The entire frontend was built with Flutter (Dart), with Firebase handling authentication and database operations through Cloud Firestore.",
+              "Python · EASE-R · React.js · REST API · Relational Database",
+              "The React.js web frontend communicates with a custom backend API that persists user ratings and serves real-time ranked predictions from the trained EASE-R collaborative filtering model.",
             ],
           },
           {
@@ -255,11 +283,16 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
       },
       {
         id: "facility-tracker",
-        title:
-          "Admin Access Only Facility Tracker",
+        title: "Admin Access Only Facility Tracker",
+        shortTitle: "Admin Facility & Equipment Tracker",
+        category: "Full-Stack",
+        role: "Solo Full-Stack Developer",
+        pitch:
+          "Centralized inventory and location tracker replacing error-prone spreadsheets with role-protected CRUD.",
+        metric: "End-to-end Laravel, Vue.js & MySQL system",
         date: "2026",
         prodi: "Teknik Informatika",
-        tags: ["PHP, Laravel, TypeScript, shadcn, Tailwind, Inertia, MySQL"],
+        tags: ["PHP", "Laravel", "TypeScript", "Vue.js", "shadcn", "Tailwind", "Inertia", "MySQL"],
         blocks: [
           {
             id: "overview",
@@ -279,7 +312,7 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
             id: "my-role",
             title: "MY ROLE",
             details: [
-              "I was the sole developer, so I owned the project end to end. I defined the requirements and designed the database schema, then built the Laravel backend, including models, controllers, validation, and the authentication and authorization system. I also built the Vue frontend with reusable components styled in Tailwind and shadcn/ui. I handled testing and debugging myself, which gave me hands-on experience across the whole stack, from database design to the user interface."
+              "I was the sole developer, so I owned the project end to end. I defined the requirements and designed the database schema, then built the Laravel backend, including models, controllers, validation, and the authentication and authorization system. I also built the Vue frontend with reusable components styled in Tailwind and shadcn/ui. I handled testing and debugging myself, which gave me hands-on experience across the whole stack, from database design to the user interface.",
             ],
           },
           {
@@ -287,7 +320,7 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
             title: "TECH STACK & ARCHITECTURE",
             details: [
               "PHP · Laravel · TypeScript · Vue.js · Tailwind CSS · shadcn · MySQL",
-              "The app uses a layered, MVC-style architecture. Laravel (PHP) handles the backend: routing, controllers, validation, authentication, and authorization, with Eloquent models and migrations managing the MySQL database [confirm]. The frontend is built with Vue.js and styled with Tailwind CSS and shadcn/ui, which gives a consistent, responsive, component-based interface. MySQL stores the equipment and location tables as related data, and Laravel’s authentication and authorization protect the routes and features.",
+              "The app uses a layered, MVC-style architecture. Laravel (PHP) handles the backend: routing, controllers, validation, authentication, and authorization, with Eloquent models and migrations managing the MySQL database. The frontend is built with Vue.js and styled with Tailwind CSS and shadcn/ui, which gives a consistent, responsive, component-based interface. MySQL stores the equipment and location tables as related data, and Laravel’s authentication and authorization protect the routes and features.",
             ],
           },
           {
@@ -312,9 +345,15 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
       {
         id: "learntic",
         title: "LearnTic",
+        shortTitle: "LearnTic — Student Risk Prediction LMS",
+        category: "ML / AI",
+        role: "Project Lead & ML Engineer",
+        pitch:
+          "Multi-role school LMS with a neural network that flags students at risk of academic decline early.",
+        metric: "Led cross-functional capstone team to on-time delivery",
         date: "2025",
         prodi: "Teknik Informatika",
-        tags: ["React", "Java SpringBoot", "LMS", "Web System", "Deep Learning", "Risk Prediction"],
+        tags: ["React", "Java SpringBoot", "LMS", "Deep Learning", "Flask", "MongoDB"],
         blocks: [
           {
             id: "overview",
@@ -369,9 +408,15 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
       {
         id: "tutoring-gms-sunggal-lms",
         title: "Tutoring GMS Sunggal LMS",
+        shortTitle: "Tutoring GMS Sunggal Mobile LMS",
+        category: "Mobile",
+        role: "Solo Mobile Developer",
+        pitch:
+          "Role-aware Flutter app digitizing attendance, class schedules, and student rosters in real time.",
+        metric: "Replaced manual paper attendance workflows across 3 roles",
         date: "2024",
         prodi: "Teknik Informatika",
-        tags: ["Mobile", "Flutter", "LMS"],
+        tags: ["Flutter", "Dart", "Firebase", "Mobile", "LMS"],
         blocks: [
           {
             id: "overview",
@@ -426,9 +471,15 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
       {
         id: "system-information-notary",
         title: "Information System/Administration for Notary Office",
+        shortTitle: "Notary Office Administration System",
+        category: "Full-Stack",
+        role: "Solo Full-Stack Developer",
+        pitch:
+          "Multi-role portal bringing clients, staff, and notaries into one digital deed-tracking workflow.",
+        metric: "Built end-to-end from ERD to hosted deployment",
         date: "2026",
         prodi: "Web Development",
-        tags: ["TypeScript", "Utility", "Tool"],
+        tags: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "Tailwind"],
         blocks: [
           {
             id: "overview",
@@ -441,7 +492,7 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
             id: "problem-&-approach",
             title: "PROBLEM & APPROACH",
             details: [
-              " The notary office handled its operations manually, from recording client information to drafting notarial deeds. This workflow was slow and prone to human error. Notary administration systems have been built before, but we identified a recurring gap: none of them integrated the client directly into the workflow. We addressed this by bringing clients into the system as first-class users, giving them the ability to submit service requests, track deed status, and interact with the office, while staff and notaries manage the internal pipeline through a unified dashboard.",
+              "The notary office handled its operations manually, from recording client information to drafting notarial deeds. This workflow was slow and prone to human error. Notary administration systems have been built before, but we identified a recurring gap: none of them integrated the client directly into the workflow. We addressed this by bringing clients into the system as first-class users, giving them the ability to submit service requests, track deed status, and interact with the office, while staff and notaries manage the internal pipeline through a unified dashboard.",
             ],
           },
           {
@@ -459,14 +510,35 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
               "Built the frontend with React.js and Tailwind CSS. The backend runs on Node.js with Express, communicating with PostgreSQL through Prisma as the ORM.",
             ],
           },
+          {
+            id: "demo-&-screenshots-notary",
+            title: "DEMO & SCREENSHOTS",
+            images: [
+              { src: loginNotaris, alt: "Notary System Login", ratio: 4 / 3 },
+              { src: dasborNotaris, alt: "Notary Dashboard", ratio: 4 / 3 },
+              { src: dasborStaff, alt: "Staff Dashboard", ratio: 4 / 3 },
+            ],
+          },
+          {
+            id: "demo-&-screenshots-notary-2",
+            images: [
+              { src: dasborKlien, alt: "Client Dashboard", ratio: 4 / 3 },
+              { src: klienFitur1, alt: "Client Service Request", ratio: 4 / 3 },
+            ],
+          },
         ],
       },
       {
         id: "smoking-activity-detector",
         title: "Smoking Activity Detector",
+        category: "ML / AI",
+        role: "ML Developer",
+        pitch:
+          "CNN image classifier deployed on Hugging Face Spaces to detect smoking activity from uploaded photos.",
+        metric: "Live Gradio web demo with inference history & accuracy display",
         date: "2025",
         prodi: "Teknik Informatika",
-        tags: ["CNN", "Image Classification", "ML", "Web Demo", "Python"],
+        tags: ["CNN", "Image Classification", "Python", "Gradio", "Hugging Face"],
         blocks: [
           {
             id: "overview",
@@ -486,7 +558,7 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
             id: "my-role",
             title: "MY ROLE",
             details: [
-              "In countries like Indonesia, smoking activity is rampant, particularly in public areas where it's officially prohibited. Despite clear signage, compliance is low, and monitoring these areas manually is difficult and inconsistent. This project demonstrates how a simple CNN-based classifier can detect smoking activity from images, showing one possible path toward automated monitoring at scale.",
+              "Handled dataset preparation, CNN model training and evaluation in Python/Jupyter, and deployed the inference pipeline as an interactive Gradio web app on Hugging Face Spaces.",
             ],
           },
           {
@@ -514,9 +586,14 @@ export const PORTFOLIO_DATA: Record<string, PortfolioSection> = {
       {
         id: "jamentime-(timezone converter)",
         title: "Jamentime (Timezone Converter)",
+        category: "Utility",
+        role: "Solo Frontend Developer",
+        pitch:
+          "Zero-bloat client-side utility for instant timezone conversion with live side-by-side comparison.",
+        metric: "Zero dependencies — pure vanilla JS, HTML & CSS",
         date: "2023",
         prodi: "Teknik Informatika",
-        tags: ["JS Vanilla", "HTML", "CSS", "Time Converter", "Utility", "Tool", "Web App"],
+        tags: ["Vanilla JS", "HTML", "CSS", "Utility", "Web App"],
         blocks: [
           {
             id: "overview",

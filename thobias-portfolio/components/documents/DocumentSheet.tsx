@@ -1,8 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { PortfolioSection, ProjectItem } from "@/data/portfolioData";
+import {
+  PortfolioSection,
+  ProjectItem,
+  RECRUITER_BRIEF,
+} from "@/data/portfolioData";
 import TabHeader from "@/data/TabHeader";
 import SectionRenderer from "@/data/SectionRenderer";
 
@@ -10,16 +15,43 @@ interface DocumentSheetProps {
   section: PortfolioSection;
 }
 
+const PROJECT_FILTERS = ["All", "ML / AI", "Full-Stack", "Mobile", "Utility"] as const;
+
+function getProjectThumbnail(project: ProjectItem) {
+  for (const block of project.blocks ?? []) {
+    if (block.images?.length) {
+      return block.images[0];
+    }
+  }
+  return null;
+}
+
 export default function DocumentSheet({ section }: DocumentSheetProps) {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null,
   );
+  const [activeFilter, setActiveFilter] = useState<string>("All");
   const [prevSectionId, setPrevSectionId] = useState(section.id);
 
   if (prevSectionId !== section.id) {
     setPrevSectionId(section.id);
     setSelectedProject(null);
+    setActiveFilter("All");
   }
+
+  const projects = section.projects ?? [];
+  const filteredProjects =
+    activeFilter === "All"
+      ? projects
+      : projects.filter((p) => p.category === activeFilter);
+
+  const nextProject =
+    selectedProject && projects.length > 1
+      ? projects[
+          (projects.findIndex((p) => p.id === selectedProject.id) + 1) %
+            projects.length
+        ]
+      : null;
 
   return (
     <AnimatePresence mode="wait">
@@ -29,15 +61,19 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -10 }}
         transition={{ duration: 0.2 }}
-        className="relative w-full mt-15 flex min-h-[800px]"
+        className="relative w-full mt-12 flex min-h-[720px]"
       >
-        {/* 1. COLORED FOLDER SHEET BACKING (Sits behind at z-0) */}
+        {/* 1. COLORED FOLDER SHEET BACKING */}
         <div
-          className="absolute flex-1 -ml-8 mr-6  -inset-3 -top-10 -bottom-4 -left-4  rounded-l-md shadow-2xl z-10 border-l border-y border-white/20"
+          className="absolute flex-1 -ml-8 mr-6 -inset-3 -top-10 -bottom-4 -left-4 rounded-l-md shadow-2xl z-10 border-l border-y border-white/20"
           style={{ backgroundColor: section.color }}
         />
-        {/* 2. BEIGE NOTEBOOK PAPER SHEET (Sits on top at z-10) */}
-        <div className="relative max-sm:flex-1 sm:-ml-8 -ml-11 z-10 mr-4 w-full bg-[#FFF9E6] text-[#2D2825] text-[10px] tracking-tight hyphens-auto  text-justify sm:p-8 pt-4 rounded-sm shadow-xl border border-[#E6D5B8]" lang="en">
+
+        {/* 2. BEIGE NOTEBOOK PAPER SHEET */}
+        <div
+          className="relative max-sm:flex-1 sm:-ml-8 -ml-11 z-10 mr-4 w-full bg-[#FFF9E6] text-[#2D2825] text-sm sm:p-8 p-4 rounded-sm shadow-xl border border-[#E6D5B8]"
+          lang="en"
+        >
           {/* Left Margin Ring-Binder Holes */}
           <div className="absolute left-2 sm:left-4 top-4 bottom-4 flex flex-col justify-between py-2 pointer-events-none">
             {Array.from({ length: 14 }).map((_, i) => (
@@ -50,53 +86,207 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
           </div>
 
           {/* Inner Notebook Content */}
-          <div className="pl-6 sm:pl-10 pr-2">
-            {/* PROJECT TAB - LIST OR DETAIL VIEW */}
+          <div className="pl-6 sm:pl-10 pr-1 sm:pr-2">
+            {/* PROJECT TAB — CASE-FILE CARDS OR DETAIL VIEW */}
             {section.id === "project" ? (
               !selectedProject ? (
-                // Project List View
                 <div>
-                  <h3 className="font-bold text-center text-xl sm:text-2xl tracking-widest text-[#1A1817] border-b-2 border-[#3D322C]/30 pb-3 mb-8">
-                    PROJECT LIST
-                  </h3>
-                  <div className="space-y-6 text-center py-4">
-                    {section.projects?.map((proj) => (
-                      <div key={proj.id}>
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-2 border-[#3D322C]/20 pb-3 mb-6">
+                    <div>
+                      <h3 className="font-bold text-xl sm:text-2xl tracking-wider text-[#1A1817]">
+                        PROJECT CASE FILES
+                      </h3>
+                      <p className="font-mono text-xs text-[#6B5F55] mt-0.5">
+                        Select any case file to inspect architecture, role &amp;
+                        screenshots
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 font-mono text-xs">
+                      {PROJECT_FILTERS.map((filter) => (
                         <button
+                          key={filter}
+                          type="button"
+                          onClick={() => setActiveFilter(filter)}
+                          className={`px-2.5 py-1 rounded border transition-colors cursor-pointer ${
+                            activeFilter === filter
+                              ? "bg-[#27AA5E] text-white border-[#27AA5E]"
+                              : "bg-[#F6EED5] text-[#3D322C] border-[#DFCFA7] hover:bg-[#EFE2BF]"
+                          }`}
+                        >
+                          {filter}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {filteredProjects.map((proj) => {
+                      const thumb = getProjectThumbnail(proj);
+                      return (
+                        <button
+                          key={proj.id}
                           type="button"
                           onClick={() => setSelectedProject(proj)}
-                          className="font-serif text-base sm:text-lg font-bold text-[#2D2825] hover:text-[#27AA5E] underline decoration-dotted transition-colors cursor-pointer"
+                          className="group text-left rounded-md bg-[#FFFDF5] border border-[#E2D2A8] overflow-hidden shadow-sm hover:shadow-md hover:border-[#27AA5E] transition-all cursor-pointer flex flex-col justify-between"
                         >
-                          {proj.title}
+                          <div>
+                            {thumb && (
+                              <div className="relative w-full aspect-[16/9] bg-[#EFE6CB] border-b border-[#E6D5B8] overflow-hidden">
+                                <Image
+                                  src={thumb.src}
+                                  alt={thumb.alt}
+                                  fill
+                                  className="object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                                />
+                              </div>
+                            )}
+                            <div className="p-4 pb-2">
+                              <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#6B5F55] mb-1.5">
+                                <span className="px-2 py-0.5 rounded bg-[#27AA5E]/15 text-[#1F8349] font-semibold">
+                                  {proj.category}
+                                </span>
+                                <span>{proj.date}</span>
+                              </div>
+                              <h4 className="font-serif text-base font-bold text-[#1A1817] group-hover:text-[#27AA5E] transition-colors leading-snug">
+                                {proj.shortTitle ?? proj.title}
+                              </h4>
+                              <p className="mt-1.5 text-xs text-[#4A423D] leading-relaxed">
+                                {proj.pitch}
+                              </p>
+                              {proj.metric && (
+                                <p className="mt-2 font-mono text-[11px] text-[#1F8349] font-medium">
+                                  ★ {proj.metric}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="px-4 py-3 mt-2 border-t border-[#E6D5B8]/70 flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap gap-1">
+                              {proj.tags.slice(0, 3).map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="px-1.5 py-0.5 rounded bg-[#F3E9CB] font-mono text-[11px] text-[#3D322C]"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                            <span className="font-mono text-xs font-bold text-[#27AA5E]">
+                              Open File →
+                            </span>
+                          </div>
                         </button>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               ) : (
-                // Individual Project Detail View
+                // Individual Project Case Study View
                 <div>
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
                     className="text-xs font-mono font-bold text-[#27AA5E] hover:underline mb-4 inline-block cursor-pointer"
                   >
-                    ← Back to Project List
+                    ← Back to Project Case Files
                   </button>
-                  <div className="flex flex-col sm:flex-row justify-between items-start border-b-2 border-[#3D322C]/20 pb-3 mb-4">
-                    <h3 className="font-bold text-lg sm:text-xl text-[#1A1817]">
-                      {selectedProject.title}
-                    </h3>
-                    <div className="text-xs text-[#5C524C] font-mono mt-1 sm:mt-0">
-                      <p>Date: {selectedProject.date}</p>
-                      <p>Tags: {selectedProject.tags.join(", ")}</p>
+
+                  <div className="border-b-2 border-[#3D322C]/20 pb-4 mb-5">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <h3 className="font-serif font-bold text-xl sm:text-2xl text-[#1A1817] leading-snug">
+                        {selectedProject.title}
+                      </h3>
+                      {(selectedProject.githubUrl ||
+                        selectedProject.liveUrl) && (
+                        <div className="flex gap-2 font-mono text-xs">
+                          {selectedProject.githubUrl && (
+                            <a
+                              href={selectedProject.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-2.5 py-1 rounded bg-[#1A1817] text-white hover:opacity-90"
+                            >
+                              GitHub ↗
+                            </a>
+                          )}
+                          {selectedProject.liveUrl && (
+                            <a
+                              href={selectedProject.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-2.5 py-1 rounded bg-[#27AA5E] text-white hover:opacity-90"
+                            >
+                              Live Demo ↗
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
+
+                    {/* Recruiter Metadata Grid */}
+                    <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono bg-[#F6EED5] p-3 rounded border border-[#E6D5B8]">
+                      <div>
+                        <span className="text-[#7A6B5D] block text-[10px]">
+                          ROLE
+                        </span>
+                        <strong className="text-[#1A1817]">
+                          {selectedProject.role}
+                        </strong>
+                      </div>
+                      <div>
+                        <span className="text-[#7A6B5D] block text-[10px]">
+                          TIMELINE
+                        </span>
+                        <strong className="text-[#1A1817]">
+                          {selectedProject.date}
+                        </strong>
+                      </div>
+                      <div className="col-span-2 sm:col-span-1">
+                        <span className="text-[#7A6B5D] block text-[10px]">
+                          CATEGORY
+                        </span>
+                        <strong className="text-[#1A1817]">
+                          {selectedProject.category}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {selectedProject.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2 py-0.5 rounded bg-[#F3E9CB] border border-[#E2D2A8] font-mono text-xs text-[#3D322C]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {selectedProject.metric && (
+                      <div className="mt-3 px-3 py-2 rounded bg-[#27AA5E]/10 border-l-4 border-[#27AA5E] font-mono text-xs text-[#1F8349] font-medium">
+                        ★ {selectedProject.metric}
+                      </div>
+                    )}
                   </div>
-                  <div className="space-y-3 font-serif text-sm sm:text-base leading-relaxed text-[#332E2B] my-4">
+
+                  <div className="space-y-4 font-serif text-sm sm:text-base leading-relaxed text-[#332E2B] my-4">
                     {selectedProject.blocks?.map((block, i) => (
                       <SectionRenderer key={block.id ?? i} block={block} />
                     ))}
                   </div>
+
+                  {nextProject && (
+                    <div className="mt-8 pt-4 border-t border-[#3D322C]/20 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(nextProject)}
+                        className="font-mono text-xs font-bold text-[#27AA5E] hover:underline cursor-pointer"
+                      >
+                        Next Case File: {nextProject.shortTitle ?? nextProject.title} →
+                      </button>
+                    </div>
+                  )}
                 </div>
               )
             ) : (
@@ -107,6 +297,31 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
                   prodi={section.prodi}
                   tags={section.tags}
                 />
+
+                {/* Recruiter Stack & Quick Facts Box on Experience Tab */}
+                {section.id === "experience" && (
+                  <div className="mb-8 rounded-md bg-[#F6EED5] border border-[#E2D2A8] p-4">
+                    <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#A82C2C] mb-3">
+                      Stack &amp; Quick Facts (For Recruiters)
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono text-[#332E2B]">
+                      {RECRUITER_BRIEF.map((row) => (
+                        <div
+                          key={row.label}
+                          className={
+                            row.label === "Logistics" ? "sm:col-span-2" : ""
+                          }
+                        >
+                          <strong className="text-[#1A1817]">
+                            {row.label}:
+                          </strong>{" "}
+                          {row.value}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {section.blocks?.map((block, i) => (
                   <SectionRenderer key={block.id ?? i} block={block} />
                 ))}
