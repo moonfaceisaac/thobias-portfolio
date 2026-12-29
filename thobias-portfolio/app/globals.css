@@ -8,7 +8,12 @@
     font-family: var(--font-changa-one), cursive;
   }
   
-  /* Vertical right-side trapezoid shape for dossier folder tabs */
+  /* Top trapezoid shape for mobile horizontal folder tabs */
+  .tab-trapezoid-top {
+    clip-path: polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%);
+  }
+
+  /* Vertical right-side trapezoid shape for desktop dossier folder tabs */
   .tab-trapezoid-right {
     clip-path: polygon(0% 0%, 100% 8%, 100% 92%, 0% 100%);
   }

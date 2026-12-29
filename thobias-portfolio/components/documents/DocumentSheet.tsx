@@ -72,21 +72,21 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
       className="relative flex-1 flex flex-col w-full md:h-full bg-[#FFF9E6] text-[#2D2825] text-sm rounded-sm shadow-xl border border-[#E6D5B8] overflow-hidden"
       lang="en"
     >
-      {/* Left Margin Ring-Binder Holes (pinned along the left edge of the paper) */}
-      <div className="absolute left-2.5 sm:left-4 top-4 bottom-4 flex flex-col justify-between py-1 pointer-events-none z-20">
+      {/* Left Margin Ring-Binder Holes (compact on mobile, full-size on desktop) */}
+      <div className="absolute left-1.5 sm:left-3 md:left-4 top-4 bottom-4 flex flex-col justify-between py-1 pointer-events-none z-20">
         {Array.from({ length: 20 }).map((_, i) => (
           <div
             key={i}
-            className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full shadow-inner transition-colors duration-300"
+            className="w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 rounded-full shadow-inner transition-colors duration-300"
             style={{ backgroundColor: section.color }}
           />
         ))}
       </div>
 
-      {/* Scrollable Inner Notebook Content (fixed & scrollable on desktop, natural on mobile) */}
+      {/* Scrollable Inner Notebook Content (fixed & scrollable on desktop, natural & roomy on mobile) */}
       <div
         ref={scrollRef}
-        className="flex-1 min-h-0 md:overflow-y-auto dossier-scroll pl-9 sm:pl-14 pr-4 sm:pr-8 py-5 sm:py-7"
+        className="flex-1 min-h-0 md:overflow-y-auto dossier-scroll pl-6 sm:pl-11 md:pl-14 pr-3 sm:pr-6 md:pr-8 py-4 sm:py-6 md:py-7"
       >
         <AnimatePresence mode="wait">
           <motion.div
@@ -149,14 +149,14 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
                                 />
                               </div>
                             )}
-                            <div className="p-4 pb-2">
+                            <div className="p-3 sm:p-4 pb-2">
                               <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#6B5F55] mb-1.5">
                                 <span className="px-2 py-0.5 rounded bg-[#27AA5E]/15 text-[#1F8349] font-semibold">
                                   {proj.category}
                                 </span>
                                 <span>{proj.date}</span>
                               </div>
-                              <h4 className="font-serif text-base font-bold text-[#1A1817] group-hover:text-[#27AA5E] transition-colors leading-snug">
+                              <h4 className="font-serif text-base font-bold text-[#1A1817] group-hover:text-[#27AA5E] transition-colors leading-snug break-words">
                                 {proj.shortTitle ?? proj.title}
                               </h4>
                               <p className="mt-1.5 text-xs text-[#4A423D] leading-relaxed">
@@ -170,7 +170,7 @@ export default function DocumentSheet({ section }: DocumentSheetProps) {
                             </div>
                           </div>
 
-                          <div className="px-4 py-3 mt-2 border-t border-[#E6D5B8]/70 flex flex-wrap items-center justify-between gap-2">
+                          <div className="px-3 sm:px-4 py-3 mt-2 border-t border-[#E6D5B8]/70 flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap gap-1">
                               {proj.tags.slice(0, 3).map((tag) => (
                                 <span

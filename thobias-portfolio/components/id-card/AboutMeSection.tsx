@@ -31,10 +31,14 @@ const MOBILE_H_UNCLIPPED = 1040;
 
 interface AboutMeSectionProps {
   isUnclipped: boolean;
+  cardSpring?: { stiffness: number; damping: number; mass: number };
+  clipSpring?: { stiffness: number; damping: number };
 }
 
 export default function AboutMeSection({
   isUnclipped,
+  cardSpring = { stiffness: 60, damping: 16, mass: 1.05 },
+  clipSpring = { stiffness: 50, damping: 21 },
 }: AboutMeSectionProps) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -61,9 +65,9 @@ export default function AboutMeSection({
 
   const springTransition = {
     type: "spring" as const,
-    stiffness: 60,
-    damping: 16,
-    mass: 1.05,
+    stiffness: cardSpring.stiffness,
+    damping: cardSpring.damping,
+    mass: cardSpring.mass,
   };
 
   return (
@@ -107,8 +111,8 @@ export default function AboutMeSection({
               }
               transition={{
                 type: "spring",
-                stiffness: 50,
-                damping: 21,
+                stiffness: clipSpring.stiffness,
+                damping: clipSpring.damping,
               }}
             >
               <motion.div
@@ -232,7 +236,7 @@ export default function AboutMeSection({
               </div>
             </motion.div>
 
-            {/* LAYER 2 (Middle): Business Card — slides physically out from underneath ID Card */}
+            {/* LAYER 2: Business Card — Desktop: down-left | Mobile: 3rd (y: 675) */}
             <motion.div
               className="absolute z-20 will-change-transform"
               initial={false}
@@ -240,7 +244,7 @@ export default function AboutMeSection({
                 isUnclipped
                   ? isDesktop
                     ? { x: -240, y: 340, rotate: -1 }
-                    : { x: 0, y: 335, rotate: 0 }
+                    : { x: 0, y: 675, rotate: 0 }
                   : { x: 0, y: 0, rotate: 0 }
               }
               transition={springTransition}
@@ -340,7 +344,7 @@ export default function AboutMeSection({
               </div>
             </motion.div>
 
-            {/* LAYER 3 (Bottom): About Me Sheet — peeks out when clipped, slides physically out when unclipped */}
+            {/* LAYER 3: About Me Sheet — Desktop: down-right | Mobile: 2nd (y: 335) */}
             <motion.div
               className="absolute z-10 will-change-transform"
               initial={false}
@@ -348,7 +352,7 @@ export default function AboutMeSection({
                 isUnclipped
                   ? isDesktop
                     ? { x: 240, y: 340, rotate: 1 }
-                    : { x: 0, y: 675, rotate: 0 }
+                    : { x: 0, y: 335, rotate: 0 }
                   : { x: 0, y: 0, rotate: 0 }
               }
               transition={springTransition}
