@@ -27,11 +27,11 @@ export default function FolderTab({
         onClick={onClick}
         style={{ backgroundColor: color }}
         className={clsx(
-          "relative flex-1 h-10 pb-1.5 -mb-1.5 tab-trapezoid-top text-white font-changa text-xs tracking-wide transition-all duration-200 select-none cursor-pointer flex items-center justify-center",
+          "relative flex-1 tab-trapezoid-top text-white font-changa text-xs tracking-wide transition-colors duration-200 select-none cursor-pointer flex items-center justify-center",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-white",
           isActive
-            ? "z-30"
-            : "z-10 brightness-90 hover:brightness-105 hover:-translate-y-0.5",
+            ? "z-30 h-10 -mb-1 pb-1"
+            : "z-10 h-9 brightness-90 hover:brightness-105",
         )}
       >
         <span className="whitespace-nowrap">{label}</span>

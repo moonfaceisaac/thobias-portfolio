@@ -45,11 +45,19 @@ export default function FolderContainer() {
 
   const activeSection = activeTabId ? PORTFOLIO_DATA[activeTabId] : null;
 
-  const openTab = useCallback((id: string) => {
+  const openTab = useCallback((id: string, scrollIntoViewOnMobile = false) => {
     manualCloseRef.current = false;
     setIsClosing(false);
     setClosingSection(null);
     setActiveTabId(id);
+
+    if (scrollIntoViewOnMobile && window.innerWidth < 768 && dossierRef.current) {
+      const top =
+        dossierRef.current.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > top) {
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }
   }, []);
 
   const closeDossier = useCallback((isManual: boolean) => {
@@ -154,11 +162,11 @@ export default function FolderContainer() {
             : "h-[540px] md:h-[min(123vh,1260px)]"
         }`}
       >
-        {/* MOBILE HORIZONTAL TOP TABS (< md) — compact, never stretched, gives paper full width */}
+        {/* MOBILE HORIZONTAL TOP TABS (< md) — sticky at top-0 while scrolling through dossier */}
         <div
           role="tablist"
           aria-label="Portfolio sections"
-          className="relative flex md:hidden flex-row gap-1 px-2 shrink-0"
+          className="sticky top-0 z-30 flex md:hidden flex-row items-end gap-1 px-2 pt-1.5 bg-[#252424] shrink-0"
         >
           {TABS.map((tab) => (
             <FolderTab
@@ -168,7 +176,7 @@ export default function FolderContainer() {
               color={tab.color}
               orientation="horizontal"
               isActive={activeTabId === tab.id}
-              onClick={() => openTab(tab.id)}
+              onClick={() => openTab(tab.id, true)}
             />
           ))}
         </div>
@@ -248,7 +256,7 @@ export default function FolderContainer() {
                   openTab("project");
                 }
               }}
-              className="absolute top-10 bottom-0 inset-x-0 md:inset-y-0 md:left-0 md:right-18 z-40 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm md:rounded-l-sm will-change-transform"
+              className="absolute top-[42px] bottom-0 inset-x-0 md:inset-y-0 md:left-0 md:right-18 z-40 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm md:rounded-l-sm will-change-transform"
               style={{
                 transformOrigin: "left center",
                 backfaceVisibility: "hidden",

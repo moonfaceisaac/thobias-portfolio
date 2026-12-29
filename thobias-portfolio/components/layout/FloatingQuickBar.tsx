@@ -31,10 +31,10 @@ export default function FloatingQuickBar() {
 
   return (
     <div
-      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ${
+      className={`fixed bottom-4 md:bottom-auto md:top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ${
         visible
           ? "opacity-100 translate-y-0"
-          : "opacity-0 -translate-y-3 pointer-events-none"
+          : "opacity-0 translate-y-3 md:-translate-y-3 pointer-events-none"
       }`}
     >
       <div className="flex items-center gap-2.5 sm:gap-3 px-4 py-2 rounded-full bg-[#1B1A1A]/95 border border-white/15 shadow-2xl backdrop-blur-md text-xs whitespace-nowrap">

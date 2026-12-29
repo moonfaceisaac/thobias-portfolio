@@ -27,7 +27,7 @@ const ANCHOR_H = 380;
 const DESKTOP_W = 980;
 const DESKTOP_H_UNCLIPPED = 720;
 const MOBILE_W = 500;
-const MOBILE_H_UNCLIPPED = 1040;
+const MOBILE_H_UNCLIPPED = 1080;
 
 interface AboutMeSectionProps {
   isUnclipped: boolean;
@@ -236,7 +236,7 @@ export default function AboutMeSection({
               </div>
             </motion.div>
 
-            {/* LAYER 2: Business Card — Desktop: down-left | Mobile: 3rd (y: 675) */}
+            {/* LAYER 2: Business Card — Desktop: down-left | Mobile: 3rd (y: 710) */}
             <motion.div
               className="absolute z-20 will-change-transform"
               initial={false}
@@ -244,7 +244,7 @@ export default function AboutMeSection({
                 isUnclipped
                   ? isDesktop
                     ? { x: -240, y: 340, rotate: -1 }
-                    : { x: 0, y: 675, rotate: 0 }
+                    : { x: 0, y: 710, rotate: 0 }
                   : { x: 0, y: 0, rotate: 0 }
               }
               transition={springTransition}
@@ -344,7 +344,7 @@ export default function AboutMeSection({
               </div>
             </motion.div>
 
-            {/* LAYER 3: About Me Sheet — Desktop: down-right | Mobile: 2nd (y: 335) */}
+            {/* LAYER 3: About Me Sheet — Desktop: down-right | Mobile: 2nd (y: 355) */}
             <motion.div
               className="absolute z-10 will-change-transform"
               initial={false}
@@ -352,7 +352,7 @@ export default function AboutMeSection({
                 isUnclipped
                   ? isDesktop
                     ? { x: 240, y: 340, rotate: 1 }
-                    : { x: 0, y: 335, rotate: 0 }
+                    : { x: 0, y: 355, rotate: 0 }
                   : { x: 0, y: 0, rotate: 0 }
               }
               transition={springTransition}
