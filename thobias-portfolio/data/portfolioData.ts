@@ -75,9 +75,12 @@ export interface ProjectItem {
 
 export const QUICK_HIGHLIGHTS = [
   { value: "3.56", label: "CS GPA · 3 yrs 8 mos" },
-  { value: "150+", label: "Students Mentored" },
+  { value: "150+", label: "Students Assisted in Learning Computer Science" },
   { value: "7", label: "Shipped Projects" },
-  { value: "NUDC '24", label: "Regional Finalist" },
+  {
+    value: "Finalist",
+    label: "on Multiple English Debate Competition including Nationals",
+  },
 ];
 
 export const RECRUITER_BRIEF = [

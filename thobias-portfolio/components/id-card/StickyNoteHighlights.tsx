@@ -51,11 +51,11 @@ export default function StickyNoteHighlights() {
               </svg>
 
               {/* Highlight text overlaid on the sticky note */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pt-5">
-                <div className="font-caladea font-bold text-xl sm:text-2xl text-[#1A1817] leading-tight">
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3 pt-6 pb-2">
+                <div className="font-caladea font-bold text-lg sm:text-xl text-[#1A1817] leading-tight">
                   {item.value}
                 </div>
-                <div className="font-mono text-[11px] text-[#352E28] mt-1 leading-snug">
+                <div className="font-mono text-[9.5px] sm:text-[10.5px] text-[#352E28] mt-1 leading-tight">
                   {item.label}
                 </div>
               </div>
